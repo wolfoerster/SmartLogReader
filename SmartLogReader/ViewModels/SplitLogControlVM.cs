@@ -300,7 +300,8 @@ namespace SmartLogReader
                 if (string.IsNullOrEmpty(DisplayName))
                     return "O";
 
-                return DisplayName + " " + Utils.GetFileSizeString(reader.FileSize);
+                var name = DisplayName.Replace("_", "__");
+                return name + " " + Utils.GetFileSizeString(reader.FileSize);
             }
         }
 
