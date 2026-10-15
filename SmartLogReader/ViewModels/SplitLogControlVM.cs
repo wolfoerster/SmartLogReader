@@ -226,13 +226,17 @@ namespace SmartLogReader
         public bool LoadFile(string fileName)
         {
             log.Debug(fileName);
-            if (!File.Exists(fileName))
+            var fileNames = FileFinder.Search(fileName);
+            if (fileNames.Count == 0)
             {
                 HandleNoLastFile();
                 return false;
             }
 
-            LastFile = fileName;
+            LastFile = fileNames[fileNames.Count - 1];
+            fileNames.RemoveAt(fileNames.Count - 1);
+            reader.ArchiveFiles.AddRange(fileNames);
+
             OnPropertyChanged("ShowWaitControl");
 
             if (reader.IsBusy)

@@ -110,7 +110,8 @@ namespace SmartLogReader
             }
 
             //--- if option specifies a file name, we're done
-            if (File.Exists(option))
+            var files = FileFinder.Search(option);
+            if (files.Count > 0)
             {
                 OpenFileName = option;
                 Log.Debug($"File '{option}' will be opened ==> will not check for new version");
