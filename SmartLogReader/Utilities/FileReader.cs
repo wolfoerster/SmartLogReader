@@ -61,9 +61,9 @@ namespace SmartLogReader
         /// <summary>
         /// Read latest bytes from the related file.
         /// </summary>
-        public byte[] ReadNextBytes()
+        public byte[] ReadNextBytes(out string newFileName)
         {
-            return ReadNextBytes(fileName);
+            return ReadNextBytes(fileName, out newFileName);
         }
 
         protected bool IsNewLogFile;
@@ -71,16 +71,28 @@ namespace SmartLogReader
         /// <summary>
         /// Read latest bytes from a specified file.
         /// </summary>
-        private byte[] ReadNextBytes(string path)
+        private byte[] ReadNextBytes(string path, out string newFileName)
         {
+            newFileName = null;
             IsNewLogFile = false;
+
+            if (!File.Exists(path))
+                return null;
 
             try
             {
-                //--- if the file size did not change, we're done
+                //--- if the file size did not change, check if there is a new file
                 FileInfo fileInfo = new FileInfo(path);
                 if (fileInfo.Length == prevLength)
+                {
+                    var files = FileFinder.Search(path, true);
+                    if (files.Count < 2)
+                        return null;
+
+                    newFileName = files[files.Count - 1];
+                    prevLength = 0;
                     return null;
+                }
 
                 //--- if the file is smaller now it most probably has been deleted in the meantime
                 if (fileInfo.Length < prevLength)

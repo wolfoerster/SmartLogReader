@@ -345,8 +345,14 @@ namespace SmartLogReader
             {
                 if (count == 0 && FileExists())
                 {
-                    byte[] bytes = ReadNextBytes();
+                    byte[] bytes = ReadNextBytes(out var newFileName);
                     ExtractRecords(bytes);
+
+                    if (newFileName != null) 
+                    {
+                        FileName = newFileName;
+                        ReportStatus(ReaderStatus.FileChanged);
+                    }
 
                     if (reportFirstTime)
                     {

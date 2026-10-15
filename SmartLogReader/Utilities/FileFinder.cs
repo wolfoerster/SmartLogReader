@@ -22,7 +22,7 @@ namespace SmartLogReader
 {
     internal static class FileFinder
     {
-        public static List<string> Search(string fileName)
+        public static List<string> Search(string fileName, bool removeArchives = false)
         {
             if (string.IsNullOrWhiteSpace(fileName))
                 return new List<string>();
@@ -31,11 +31,13 @@ namespace SmartLogReader
             if (files.Count == 0)
                 return files;
 
-            var i = files.IndexOf(fileName);
-            if (i < 1)
-                return files;
-
-            files.RemoveRange(0, i);
+            if (removeArchives)
+            {
+                var i = files.IndexOf(fileName);
+                if (i > 0)
+                    files.RemoveRange(0, i);
+            }
+    
             return files;
         }
 
