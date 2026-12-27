@@ -16,6 +16,7 @@
 //******************************************************************************************
 
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -87,6 +88,11 @@ namespace SmartLogReader
             string name = Path.GetFileName(fileName);
             return "LogReader[" + name + "]";
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public List<string> ArchiveFiles { get; } = new List<string>();
 
         /// <summary>
         /// 
@@ -320,6 +326,18 @@ namespace SmartLogReader
                 ExtractRecords(bytes);
             }
 
+            //--- check if there are archive files
+            if (ArchiveFiles.Count > 0)
+            {
+                foreach (var archiveFile in ArchiveFiles)
+                {
+                    var bytes = ReadBytes(archiveFile);
+                    ExtractRecords(bytes);
+                }
+
+                ArchiveFiles.Clear();
+            }
+
             var reportFirstTime = true;
 
             //--- go into an endless loop and check the file every second
@@ -327,8 +345,14 @@ namespace SmartLogReader
             {
                 if (count == 0 && FileExists())
                 {
-                    byte[] bytes = ReadNextBytes();
+                    byte[] bytes = ReadNextBytes(out var newFileName);
                     ExtractRecords(bytes);
+
+                    if (newFileName != null) 
+                    {
+                        FileName = newFileName;
+                        ReportStatus(ReaderStatus.FileChanged);
+                    }
 
                     if (reportFirstTime)
                     {
