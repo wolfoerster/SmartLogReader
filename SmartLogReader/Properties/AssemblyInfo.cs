@@ -54,4 +54,4 @@ using System.Windows;
                                               // app, or any theme specific resource dictionaries)
 )]
 
-[assembly: AssemblyVersion("3.1.2")]
+[assembly: AssemblyVersion("3.2.0")]
