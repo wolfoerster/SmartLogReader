@@ -10,15 +10,40 @@
   <Grid>
     <!-- -->
     <ListBox x:Name="myListBox" 
-             Background="LightGray"
+             Background="#000"
              ItemsSource="{Binding RecordsView}"
              IsSynchronizedWithCurrentItem="True"
              HorizontalContentAlignment="Stretch"
              MouseDoubleClick="MyListBoxMouseDoubleClick"
              SelectionChanged="MyListBoxSelectionChanged">
+      <ListBox.ItemContainerStyle>
+        <Style TargetType="ListBoxItem">
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="ListBoxItem">
+                <Border x:Name="Bd" Background="Transparent" Padding="5,1.5">
+                  <ContentPresenter />
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#FFF" />
+                  </Trigger>
+                  <Trigger Property="IsSelected" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="#58E" />
+                    <Setter Property="Foreground" Value="#FFF" />
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </ListBox.ItemContainerStyle>
       <ListBox.ItemTemplate>
         <DataTemplate>
-          <TextBlock Text="{Binding ShortString}" Background="{Binding Background}">
+          <!-- <TextBlock Text="{Binding ShortString}" Background="{Binding Background}">  -->
+          <TextBlock Text="{Binding ShortString}"
+                     Background="{Binding Background}"
+                     Foreground="#FFF">
             <TextBlock.ToolTip>
               <TextBlock Text="{Binding MessageToolTip}" MaxWidth="600" TextWrapping="NoWrap"/>
             </TextBlock.ToolTip>

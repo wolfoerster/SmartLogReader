@@ -34,6 +34,14 @@ namespace SmartLogReader
     /// </summary>
     public class Record : Notifier
     {
+        private static readonly SolidColorBrush blackBrush;
+
+        static Record()
+        {
+            blackBrush = new SolidColorBrush(Color.FromRgb(34, 34, 34));
+            blackBrush.Freeze();
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -415,8 +423,9 @@ namespace SmartLogReader
         {
             get
             {
-                Brush brush = Brushes.Transparent;
-                if (!IsSelected && ColorSpecs != null)
+                var brush = blackBrush;
+
+                if (ColorSpecs != null)
                 {
                     foreach (var colorSpec in ColorSpecs)
                     {
@@ -427,6 +436,7 @@ namespace SmartLogReader
                         }
                     }
                 }
+
                 return brush;
             }
         }
@@ -463,14 +473,14 @@ namespace SmartLogReader
                 => new ColorSpec() { PropertyIndex = 2, OpCodeIndex = 0, ExpectedValue = logLevel, ColorIndex = colorIndex };
 
             ColorSpecCollection colorSpecs = new ColorSpecCollection
-        {
-            newSpec("Debug", 1),
-            newSpec("Information", 0),
-            newSpec("Warning", 3),
-            newSpec("Error", 2),
-            newSpec("Fatal", 11),
-            newSpec("None", 6)
-        };
+            {
+                newSpec("Verbose", 0),
+                newSpec("Debug", 1),
+                newSpec("Information", 2),
+                newSpec("Warning", 3),
+                newSpec("Error", 4),
+                newSpec("Fatal", 5),
+            };
 
             return colorSpecs;
         }
@@ -501,7 +511,7 @@ namespace SmartLogReader
         }
     }
 
-    public class RecordsView: ListCollectionView
+    public class RecordsView : ListCollectionView
     {
         private readonly RecordCollection records;
 
