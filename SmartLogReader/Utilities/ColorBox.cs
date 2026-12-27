@@ -26,14 +26,16 @@ namespace SmartLogReader
     {
         static ColorBox()
         {
-            AddColor(050, 050, 120);
+            AddColor(040, 040, 100);
             AddColor(060, 060, 060);
             AddColor(000, 000, 000);
-            AddColor(110, 110, 020);
+            AddColor(140, 080, 020);
             AddColor(160, 000, 000);
             AddColor(140, 000, 140);
-            AddColor(000, 120, 000);
+            AddColor(020, 120, 020);
             AddColor(000, 100, 100);
+            AddColor(000, 080, 000);
+            AddColor(080, 080, 140);
         }
 
         static void AddColor(byte r, byte g, byte b)
