@@ -26,18 +26,16 @@ namespace SmartLogReader
     {
         static ColorBox()
         {
-            AddColor(222, 222, 222);
-            AddColor(202, 202, 202);
-            AddColor(255, 171, 171);
-            AddColor(255, 211, 171);
-            AddColor(255, 255, 171);
-            AddColor(226, 255, 171);
-            AddColor(171, 233, 171);
-            AddColor(171, 255, 255);
-            AddColor(171, 211, 255);
-            AddColor(171, 171, 255);
-            AddColor(211, 211, 255);
-            AddColor(244, 171, 244);
+            AddColor(040, 040, 100);
+            AddColor(060, 060, 060);
+            AddColor(000, 000, 000);
+            AddColor(140, 080, 020);
+            AddColor(160, 000, 000);
+            AddColor(140, 000, 140);
+            AddColor(020, 120, 020);
+            AddColor(000, 100, 100);
+            AddColor(000, 080, 000);
+            AddColor(080, 080, 140);
         }
 
         static void AddColor(byte r, byte g, byte b)
@@ -47,9 +45,9 @@ namespace SmartLogReader
             MyBrushes.Add(brush);
         }
 
-        static List<SolidColorBrush> MyBrushes = new List<SolidColorBrush>();
+        private static readonly List<SolidColorBrush> MyBrushes = new List<SolidColorBrush>();
 
-        static public SolidColorBrush GetBrush(int index)
+        public static SolidColorBrush GetBrush(int index)
             => (index >= 0 && index < MyBrushes.Count) ? MyBrushes[index] : Brushes.Transparent;
 
         public ColorBox()
@@ -58,13 +56,22 @@ namespace SmartLogReader
             {
                 var rectangle = new Rectangle
                 {
-                    Width = 30,
+                    Width = 20,
                     Height = 15,
-                    Margin = new System.Windows.Thickness(0, 1, 0, 1),
-                    Fill = brush
+                    Fill = brush,
+                    Stroke = Brushes.White,
+                    StrokeThickness = 1,
                 };
 
-                Items.Add(rectangle);
+                var border = new Border
+                {
+                    Width = 30,
+                    Height = 20,
+                    Background = Brushes.Black,
+                };
+
+                border.Child = rectangle;
+                Items.Add(border);
             }
         }
     }

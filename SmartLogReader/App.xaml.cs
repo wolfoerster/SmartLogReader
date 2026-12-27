@@ -35,7 +35,7 @@ namespace SmartLogReader
     /// </summary>
     public partial class App : Application
     {
-        private static readonly SmartLogger Log = new SmartLogger();
+        private static readonly SmartLogger Log;
         public static Version Version;
 
         /// <summary>
@@ -65,6 +65,20 @@ namespace SmartLogReader
             var assembly = Assembly.GetExecutingAssembly();
             var name = assembly.GetName();
             Version = name.Version;
+
+            LogWriter.Init();
+            LogWriter.MinimumLogLevel = GetMinimumLogLevel();
+            Log = new SmartLogger();
+#if false
+#warning TODO: DEACTIVATE THIS TEST CODE !!!
+            LogWriter.MinimumLogLevel = LogLevel.Verbose;
+            Log.Verbose("Testing Log.Verbose");
+            Log.Debug("Testing Log.Debug");
+            Log.Information("Testing Log.Information");
+            Log.Warning("Testing Log.Warning");
+            Log.Error("Testing Log.Error");
+            Log.Fatal("Testing Log.Fatal");
+#endif
         }
 
         /// <summary>
@@ -80,10 +94,6 @@ namespace SmartLogReader
             localName = args[0];
             localDir = Path.GetDirectoryName(localName);
             blockingFile = localDir + "\\SmartLogReader.blocking";
-
-            //--- initialize logging
-            LogWriter.Init();
-            LogWriter.MinimumLogLevel = GetMinimumLogLevel();
 
             //--- don't start twice
             String myprocessname = Process.GetCurrentProcess().ProcessName;
@@ -139,9 +149,10 @@ namespace SmartLogReader
         /// <summary>
         /// 
         /// </summary>
-        LogLevel GetMinimumLogLevel()
+        private static LogLevel GetMinimumLogLevel()
         {
-            string str = ConfigurationManager.AppSettings["MinimumLogLevel"];
+            var str = ConfigurationManager.AppSettings["MinimumLogLevel"];
+
             if (Enum.TryParse<LogLevel>(str, out LogLevel logLevel))
                 return logLevel;
 
