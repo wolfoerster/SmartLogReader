@@ -569,8 +569,10 @@ namespace SmartLogReader
             if (IsSyncSelection && vm != this)
             {
                 var zeroTime = vm.MyLogControlVM1.Records.UtcTime0;
-                myLogControlVM1.Records.UtcTime0 = zeroTime;
-                myLogControlVM2.Records.UtcTime0 = zeroTime;
+                if (myLogControlVM1.Records != null)
+                    myLogControlVM1.Records.UtcTime0 = zeroTime;
+                if (myLogControlVM2.Records != null)
+                    myLogControlVM2.Records.UtcTime0 = zeroTime;
             }
         }
 
