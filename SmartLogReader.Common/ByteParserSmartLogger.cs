@@ -32,7 +32,7 @@ public class ByteParserSmartLogger : ByteParser
 
     private LoggerVersion loggerVersion;
 
-    public override IByteParser Clone() => new ByteParserSmartLogger();
+    public override IByteParser Clone() => new ByteParserSmartLogger { loggerVersion = this.loggerVersion};
 
     public override bool CheckFormat(byte[] bytes, out string newFileName)
     {
