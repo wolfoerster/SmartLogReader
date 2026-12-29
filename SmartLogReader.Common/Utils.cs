@@ -650,7 +650,7 @@ https://social.msdn.microsoft.com/Forums/vstudio/en-US/9efbbd24-9780-4381-90cc-a
         if (count < 0 || count + index > bytes.Length)
             count = bytes.Length - index;
 
-        string result = Encoding.Default.GetString(bytes, index, count);
+        string result = Encoding.UTF8.GetString(bytes, index, count);
         return result;
     }
 

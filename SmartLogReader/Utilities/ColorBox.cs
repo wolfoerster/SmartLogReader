@@ -29,7 +29,7 @@ namespace SmartLogReader
             AddColor(040, 040, 100);
             AddColor(060, 060, 060);
             AddColor(000, 000, 000);
-            AddColor(140, 080, 020);
+            AddColor(120, 060, 060);
             AddColor(160, 000, 000);
             AddColor(140, 000, 140);
             AddColor(020, 120, 020);
